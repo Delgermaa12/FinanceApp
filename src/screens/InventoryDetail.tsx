@@ -34,6 +34,7 @@ const STORAGE_KEY = 'inventory_data';
 export default function InventoryDetailScreen({survey, onBack}: Props) {
   const [productList, setProductList] = useState<ProductItem[]>([]);
   const [showAdd, setShowAdd] = useState(false);
+
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -50,7 +51,7 @@ export default function InventoryDetailScreen({survey, onBack}: Props) {
     };
     loadData();
   }, [survey.id]);
-  
+
   const handleSave = async (newItem: {name: string; qty: number; uom: number; code: string}) => {
     try {
       const stored = await AsyncStorage.getItem(STORAGE_KEY);
@@ -103,15 +104,16 @@ export default function InventoryDetailScreen({survey, onBack}: Props) {
           <TouchableOpacity onPress={onBack} style={styles.backButton}>
             <MaterialIcons name="arrow-back-ios" size={20} color="#FFFFFF" />
           </TouchableOpacity>
-          <View style={styles.headerTitles}>
-            <Text style={styles.headerTitle}>{survey.title}</Text>
-            <Text style={styles.headerSubTitle}>{survey.subTitle}</Text>
-          </View>
+
+          <Text style={styles.headerTitle}>{survey.title}</Text>
+
           <View style={styles.cartBox}>
             <MaterialIcons name="shopping-cart" size={20} color="#FFFFFF" />
-            <Text style={styles.cartText}>{survey.count ?? 0}</Text>
+            <Text style={styles.cartText}>27</Text>
           </View>
         </View>
+
+        <Text style={styles.headerSubTitle}>{survey.subTitle}</Text>
 
         <View style={styles.infoRow}>
           <View style={styles.infoItem}>
@@ -149,7 +151,6 @@ export default function InventoryDetailScreen({survey, onBack}: Props) {
         </TouchableOpacity>
       </View>
 
-      {/* Bottom sheet modal */}
       <Modal
         visible={showAdd}
         transparent
@@ -179,24 +180,16 @@ const styles = StyleSheet.create({
   headerTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 10,
   },
   backButton: {
     marginRight: 8,
   },
-  headerTitles: {
-    flex: 1,
-    paddingRight: 8,
-  },
   headerTitle: {
+    flex: 1,
     fontSize: 18,
     fontWeight: '700',
     color: '#FFFFFF',
-  },
-  headerSubTitle: {
-    fontSize: 13,
-    color: '#E8EEFF',
-    marginTop: 2,
   },
   cartBox: {
     flexDirection: 'row',
@@ -208,7 +201,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginLeft: 6,
   },
+  headerSubTitle: {
+    marginHorizontal: 30,
+    fontSize: 13,
+    color: '#F3F3F3',
+    marginBottom: 10,
+  },
   infoRow: {
+    marginHorizontal: 30,
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
@@ -220,12 +220,12 @@ const styles = StyleSheet.create({
   },
   infoText: {
     marginLeft: 6,
-    color: '#EAF0FF',
+    color: '#FFFFFF',
     fontSize: 12,
   },
   contentContainer: {
     flex: 1,
-    backgroundColor: '#F3F3F3',
+    backgroundColor: '#ffffff',
     borderTopLeftRadius: 34,
     borderTopRightRadius: 34,
     paddingTop: 18,
@@ -234,14 +234,14 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#182033',
+    color: '#111B37',
     marginBottom: 14,
   },
   listContent: {
     paddingBottom: 110,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F9F9F9',
     borderRadius: 14,
     padding: 14,
     marginBottom: 12,
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '600',
-    color: '#1B2339',
+    color: '#111B37',
     marginBottom: 8,
   },
   metaRow: {
@@ -276,8 +276,8 @@ const styles = StyleSheet.create({
   },
   qtyText: {
     fontSize: 22,
-    fontWeight: '800',
-    color: '#16203A',
+    fontWeight: '500',
+    color: '#111B37',
   },
   fab: {
     position: 'absolute',
